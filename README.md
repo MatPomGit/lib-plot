@@ -8,7 +8,7 @@ Warto tworzyć osobną bibliotekę dopiero, gdy istnieje rzeczywiste współuży
 
 ## Publiczny interfejs
 
-[docs/contracts.md](docs/contracts.md), [contracts/api.json](contracts/api.json).
+[docs/contracts.md](docs/contracts.md), [config/api.json](config/api.json).
 
 ## Zależności i kompatybilność
 
@@ -31,4 +31,4 @@ Zobacz [audyt szablonu z 2026-11-19](reviews/2026-11-19-template-audit.md) i pla
 
 ## Architektura i bezpieczeństwo
 
-[Architektura](ARCHITECTURE.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [łańcuch dostaw](docs/security/supply-chain.md), [zarządzanie](GOVERNANCE.md) i [limity dokumentacji](docs/documentation.md). Publiczna dokumentacja API korzysta tylko z `pages/` ([Pages](docs/pages.md)); `docs/` pozostaje wewnętrzne. [Wydania LIB](docs/releases.md) wymagają osobnej autoryzacji.
+[Architektura](ARCHITECTURE.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [łańcuch dostaw](docs/security/supply-chain.md), [zarządzanie](GOVERNANCE.md) i [limity dokumentacji](docs/documentation.md). Publiczna dokumentacja API korzysta tylko z `site/` ([Pages](docs/pages.md)); `docs/` pozostaje wewnętrzne. [Wydania LIB](docs/releases.md) wymagają osobnej autoryzacji.
