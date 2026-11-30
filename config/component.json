@@ -4,7 +4,7 @@
   "type": "lib",
   "component_id": "lib-plot",
   "display_name": "lib-plot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "release_status": "development",
   "owner": "Mateusz Pomianek",
   "license_spdx": "Apache-2.0",
