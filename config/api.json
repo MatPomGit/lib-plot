@@ -1,11 +1,19 @@
 {
   "schema_version": 1,
-  "name": "REPLACE_PACKAGE_ID",
+  "name": "lib_plot",
   "api_version": "0.1.0",
   "stability": "experimental",
-  "public_entrypoints": [],
-  "serialization_contracts": [],
+  "public_entrypoints": [
+    "lib_plot.render_svg",
+    "lib_plot.render_html"
+  ],
+  "serialization_contracts": [
+    "portable trace JSON schema_version 1"
+  ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
-  "runtime_requirements": []
+  "runtime_requirements": [
+    "Python >=3.11 for generation",
+    "JavaScript-enabled browser for replay"
+  ]
 }
