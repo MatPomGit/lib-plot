@@ -1,34 +1,12 @@
-# REPLACE_LIB_TITLE
+# lib-plot
 
-**Rodzaj:** `lib-*` · **Etap:** scaffold · **API:** eksperymentalne, niewydane.  
-**Autor podstawowy:** Mateusz Pomianek; opcjonalni współautorzy po potwierdzeniu wkładu.
-
-Repozytorium definiuje jeden komponent wielokrotnego użytku, z jawnie wersjonowanym kontraktem.
-Warto tworzyć osobną bibliotekę dopiero, gdy istnieje rzeczywiste współużycie albo niezależny cykl życia i wersjonowania.
-
-## Publiczny interfejs
-
-[docs/contracts.md](docs/contracts.md), [config/api.json](config/api.json).
-
-## Zależności i kompatybilność
-
-[docs/compatibility.md](docs/compatibility.md), [docs/consumers.md](docs/consumers.md).
-
-## Walidacja szkieletu
+Lekka biblioteka Python 3.11+ do renderowania przenośnych danych badawczych. SVG oraz samodzielny HTML z wyborem ścieżki, suwakiem czasu, Play/Pause i Reset. Raport nie wymaga sieci ani Pythona; Android może używać lokalnego HTML w przeglądarce/WebView (test fizyczny pozostaje otwarty).
 
 ```bash
-python scripts/validate_repository.py --phase scaffold
-python scripts/validate_documentation.py
-python scripts/validate_pages.py
+python -m pip install .
+python -m lib_plot demo.json demo.html
+python -m lib_plot demo.json demo.svg
 python -m unittest discover -s tests -v
 ```
 
-Zacznij od [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md). GitHub Packages jest opcjonalnym kanałem zależnym od ekosystemu.
-
-## Audyt i kontrole jakości
-
-Zobacz [audyt szablonu z 2026-11-19](reviews/2026-11-19-template-audit.md) i plan działań P0–P2. Publiczne repozytoria mogą korzystać z GitHub-hosted runners. Szablon zawiera minimalny [workflow Scaffold CI](.github/workflows/ci.yml) z walidacją metadanych i testami regresyjnymi; nie buduje ani nie publikuje pakietów.
-
-## Architektura i bezpieczeństwo
-
-[Architektura](ARCHITECTURE.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [łańcuch dostaw](docs/security/supply-chain.md), [zarządzanie](GOVERNANCE.md) i [limity dokumentacji](docs/documentation.md). Publiczna dokumentacja API korzysta tylko z `site/` ([Pages](docs/pages.md)); `docs/` pozostaje wewnętrzne. [Wydania LIB](docs/releases.md) wymagają osobnej autoryzacji.
+Dane przykładowe generuje `python -m lib_sim --output demo.json` z biblioteki [lib-sim](https://github.com/MatPomGit/lib-sim). Nie jest ona obowiązkową zależnością. HTML odtwarza gotowe trajektorie, nie przelicza modelu w przeglądarce. API: render_svg, render_html. [Kontrakt](docs/contracts.md) · [Runbook](docs/runbook.md) · [Licencja](LICENSE). Brak zatwierdzonego wydania.
