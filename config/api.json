@@ -1,14 +1,15 @@
 {
   "schema_version": 1,
   "name": "lib_plot",
-  "api_version": "0.1.0",
+  "api_version": "0.2.0",
   "stability": "experimental",
   "public_entrypoints": [
     "lib_plot.render_svg",
     "lib_plot.render_html"
   ],
   "serialization_contracts": [
-    "portable trace JSON schema_version 1"
+    "portable trace JSON schema_version 1",
+    "optional fixed y_range; browser lib-plot:replace-y event"
   ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",

@@ -42,3 +42,14 @@ class PlotTests(unittest.TestCase):
         for t in d["traces"]:
             t["y"] = [1,1,1]
         self.assertIn("<polyline", render_svg(d))
+
+    def test_fixed_range(self):
+        d = fixture()
+        d["y_range"] = [0, 1]
+        svg = render_svg(d)
+        self.assertIn('0.25</text>', svg)
+        self.assertIn('lib-plot:replace-y', render_html(d))
+        for bounds in ([0.3,1], [1,0], [0,float("inf")], [False,1]):
+            d["y_range"] = bounds
+            with self.assertRaises(ValueError):
+                render_svg(d)

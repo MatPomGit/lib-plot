@@ -28,10 +28,16 @@ def _validate(data):
             raise ValueError("x must be strictly increasing")
     return traces
 
-def _bounds(traces):
+def _bounds(traces, y_range=None):
     xs = [v for t in traces for v in t["x"]]
     ys = [v for t in traces for v in t["y"]]
     lo, hi = min(ys), max(ys)
+    if y_range is not None:
+        if (not isinstance(y_range, list) or len(y_range) != 2 or
+                any(type(v) not in (int, float) or not -1e100 <= v <= 1e100 for v in y_range) or
+                not y_range[0] < y_range[1] or lo < y_range[0] or hi > y_range[1]):
+            raise ValueError("invalid or excluding y_range")
+        lo, hi = y_range
     if lo == hi:
         delta = max(1, abs(lo) * 0.1)
         lo, hi = lo - delta, hi + delta
@@ -43,7 +49,7 @@ def _point(x, y, b):
 def render_svg(data):
     """Render validated traces into standalone SVG; labels are escaped."""
     traces = _validate(data)
-    b = _bounds(traces)
+    b = _bounds(traces, data.get("y_range"))
     e = html.escape
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" role="img" aria-labelledby="plot-title" font-family="sans-serif" fill="#172033">',
              '<rect width="760" height="370" fill="white"/>',
@@ -71,7 +77,7 @@ def render_svg(data):
 def render_html(data):
     """Offline replay with trace selection, timeline, play/pause and reset."""
     traces = _validate(data)
-    b = _bounds(traces)
+    b = _bounds(traces, data.get("y_range"))
     # Only validated fields are embedded, never arbitrary source metadata.
     payload = {"bounds": b, "traces": [{"name": t["name"], "x": t["x"], "y": t["y"]} for t in traces]}
     encoded = json.dumps(payload, allow_nan=False, ensure_ascii=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
@@ -102,4 +108,12 @@ def render_html(data):
             'document.getElementById("reset").addEventListener("click",reset);'
             'p.addEventListener("click",()=>{if(timer!==null){stop();return}if(Number(r.value)>=Number(r.max))r.value=0;'
             'draw();p.textContent="Pause";timer=setInterval(()=>{if(Number(r.value)>=Number(r.max)){stop();return}'
-            'r.value=Number(r.value)+1;draw()},80)});reset()})();</script></html>')
+            'r.value=Number(r.value)+1;draw()},80)});'
+            'window.addEventListener("lib-plot:replace-y",event=>{const ys=event.detail,b=d.bounds;'
+            'if(!Array.isArray(ys)||ys.length!==d.traces.length||!ys.every((a,j)=>'
+            'Array.isArray(a)&&a.length===d.traces[j].x.length&&a.every(y=>Number.isFinite(y)&&y>=b[2]&&y<=b[3])))return;'
+            'const lines=svg.querySelectorAll("polyline");'
+            'ys.forEach((a,j)=>{const t=d.traces[j];t.y=a.slice();'
+            'lines[j].setAttribute("points",t.x.map((x,i)=>(70+650*(x-b[0])/(b[1]-b[0])).toFixed(3)+","+'
+            '(310-270*(a[i]-b[2])/(b[3]-b[2])).toFixed(3)).join(" "))});reset()});'
+            'reset()})();</script></html>')
